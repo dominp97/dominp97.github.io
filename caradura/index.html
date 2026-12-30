@@ -54,6 +54,15 @@ footer{padding:56px 0;color:var(--mu);font-size:15px;text-align:center}footer a{
 @media(max-width:760px){.hero,.row,.quotes,ul{grid-template-columns:1fr}.row .ph{order:0!important}.hero{padding-top:40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;translate:0 0}}
 a.pill{text-decoration:none}
+#wl{margin:40px auto 0;max-width:30em;font-size:16px}
+#wl>label:first-child{display:block;font-weight:700;margin-bottom:10px}
+#wl div{display:flex;flex-wrap:wrap;gap:10px}
+#wl input[type=email]{flex:1;min-width:200px;font:inherit;padding:14px 16px;border-radius:14px;border:2px solid var(--on);background:#fff;color:var(--on)}
+#wl button{border:0;font:700 16px system-ui,sans-serif;cursor:pointer;margin:0}
+#wl button:disabled{opacity:.6}
+#wl .ck{display:flex;gap:10px;text-align:left;margin-top:14px;font-size:14px}
+#wl a{color:var(--on)}
+.end #wl p{font-size:16px;font-weight:700}
 </style>
 <noscript><style>.rv{opacity:1;translate:0 0}</style></noscript>
 </head>
@@ -114,12 +123,26 @@ a.pill{text-decoration:none}
   <h2>Menos excusas.<br>Más cara.</h2>
   <p>Caradura llega muy pronto a Android.</p>
   <a class="btn" href="https://play.google.com/store/apps/details?id=com.dominpl.caradura">Apúntate en Google Play</a>
+  <form id="wl">
+    <label for="em">¿Sin Google Play a mano? Te avisamos por correo</label>
+    <div><input id="em" type="email" required maxlength="254" autocomplete="email" placeholder="tu@correo.com"><button class="btn">Avísame</button></div>
+    <label class="ck"><input type="checkbox" required> <span>Acepto que guardéis mi correo para avisarme del lanzamiento (<a href="privacy-policy.html">privacidad</a>)</span></label>
+    <p id="wlm" role="status"></p>
+  </form>
 </div></div>
 </main>
 <footer class="w">© Domingo Peiro<br><a href="privacy-policy.html">Privacidad y condiciones</a><a href="delete-account.html">Borrar tu cuenta</a><a href="../">Más apps</a></footer>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const f=document.getElementById('wl'),m=document.getElementById('wlm');
+f.addEventListener('submit',async ev=>{ev.preventDefault();const b=f.querySelector('button');b.disabled=true;m.textContent='Enviando…';
+try{const r=await fetch('https://dominpl.duckdns.org/v1/tablesdb/skincare_db/tables/waitlist/rows',{method:'POST',
+headers:{'content-type':'application/json','x-appwrite-project':'6b0a0569003e584df730'},
+body:JSON.stringify({rowId:'unique()',data:{email:f.em.value.trim(),consent_version:'2026-12-30'}})});
+if(!r.ok)throw 0;f.reset();m.textContent='Apuntado. Te escribimos cuando salga.'}
+catch(e){m.innerHTML='No ha podido ser. Escríbenos a <a href="mailto:appscalatayud@gmail.com?subject=Av%C3%ADsame%20de%20Caradura">appscalatayud@gmail.com</a>.'}
+b.disabled=false});
 </script>
 </body>
 </html>
