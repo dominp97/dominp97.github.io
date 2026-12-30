@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Busca nombres · Origen y significado de nombres y apellidos</title>
+<meta name="description" content="Descubre el origen, la historia y el significado de cualquier nombre o apellido. Gratis para Android.">
+<meta name="theme-color" content="#17141f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Busca nombres">
+<meta property="og:description" content="¿Qué significa tu nombre? ¿De dónde viene tu apellido?">
+<link rel="icon" href="https://play-lh.googleusercontent.com/gadqP1oAkZDIK4IbdnJy6mWY7zK_vf7Etj3XMCXQTVm_CLlFQ0a_OXbVny9ioWbKA6HIOvd76cCEu0g2JeOQkQ=s192">
+<style>
+:root{--bg:#17141f;--card:#232030;--ln:#3a3550;--ink:#f3eefc;--mu:#b3abc7;--ac:#d0bcff;--ac2:#7fd4e0;--on:#2b1b52}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.w{width:min(1080px,100% - 40px);margin-inline:auto}
+h1,h2,h3,.serif{font-family:"Iowan Old Style",Palatino,Georgia,serif;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(42px,7vw,78px)}
+h2{font-size:clamp(30px,4.6vw,50px);margin-bottom:16px}
+em{color:var(--ac)}
+p.l{color:var(--mu);font-size:clamp(17px,2vw,20px);max-width:34em}
+.eb{display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--ac2);margin-bottom:12px}
+.mid{text-align:center}.mid p.l{margin-inline:auto}
+.btn{display:inline-block;background:var(--ac);color:var(--on);font:700 16px system-ui,sans-serif;text-decoration:none;border:0;border-radius:99px;padding:15px 28px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px -8px rgba(208,188,255,.6)}
+.btn.sm{padding:9px 18px;font-size:14px}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(23,20,31,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;white-space:nowrap}
+.logo img{width:36px;height:36px;border-radius:9px}
+
+.hero{position:relative;padding:70px 0 100px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle closest-side at 25% 40%/75% 55%,rgba(128,90,213,.32),transparent),radial-gradient(circle closest-side at 78% 60%/55% 55%,rgba(63,150,175,.28),transparent)}
+.float{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.float span{position:absolute;font:italic 30px Georgia,serif;color:var(--ac);opacity:.14;animation:drift 9s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(-26px)}}
+.hero .w{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero p.l{margin:22px 0 32px}
+.note{margin-top:16px;font-size:14px;color:var(--mu)}
+
+.ph{justify-self:center;width:min(300px,78vw);border:10px solid #0b0a10;border-radius:40px;background:#1c1b1f;overflow:hidden;padding:14px 0;box-shadow:0 30px 70px -20px #000,0 0 0 1px var(--ln)}
+.hero .ph{animation:drift 7s ease-in-out infinite}
+/* crops the store posters down to the app screen */
+.crop{overflow:hidden;aspect-ratio:268/390}
+.crop img{width:119.4%;max-width:none;margin-left:-9.7%;margin-top:var(--t)}
+
+.tape{background:var(--ac);color:var(--on);transform:rotate(-2deg) scale(1.04);overflow:hidden;white-space:nowrap;font:italic 700 20px Georgia,serif;padding:12px 0}
+.tape div{display:inline-block;animation:run 90s linear infinite}
+.tape b{margin:0 22px;opacity:.5}
+@keyframes run{to{transform:translateX(-50%)}}
+
+section{padding:100px 0}
+.demo{max-width:620px;margin:40px auto 0;background:var(--card);border:1px solid var(--ln);border-radius:28px;padding:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chips button{font:600 15px system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--ln);border-radius:99px;padding:9px 18px;cursor:pointer;transition:.2s}
+.chips button:hover{border-color:var(--ac)}
+.chips button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.res{text-align:center;margin-top:24px;min-height:220px}
+.res .name{font-size:clamp(44px,9vw,72px);color:var(--ac);letter-spacing:.04em}
+.res .orig{display:inline-block;margin:10px 0;border:1px solid var(--ac2);color:var(--ac2);border-radius:8px;padding:2px 12px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.res p{color:var(--mu);max-width:30em;margin-inline:auto}
+.name i{font-style:normal;display:inline-block;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(18px) rotate(8deg)}}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+ul.ticks{list-style:none;margin-top:24px;display:grid;gap:12px}
+ul.ticks li::before{content:"✦";color:var(--ac);margin-right:12px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:26px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{font-size:15px;color:var(--mu)}
+.card b{display:block;font-size:32px;margin-bottom:10px}
+
+.end{background:linear-gradient(140deg,#4a3a86,#22505f);text-align:center;border-radius:36px;padding:72px 24px}
+.end img{width:96px;height:96px;border-radius:24px;margin:0 auto 24px}
+.end p{margin:0 auto 30px;max-width:30em;color:#e4dcf7}
+footer{padding:48px 0;font-size:14px;color:var(--mu)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:820px){
+  .hero .w,.two{grid-template-columns:1fr}
+  .hero{padding-top:44px}
+  .cards{grid-template-columns:1fr}
+  .two .ph{order:2}
+  section{padding:76px 0}
+  .float{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style></head><body>
+
+<header><div class="w">
+  <a class="logo" href="#"><img src="https://play-lh.googleusercontent.com/gadqP1oAkZDIK4IbdnJy6mWY7zK_vf7Etj3XMCXQTVm_CLlFQ0a_OXbVny9ioWbKA6HIOvd76cCEu0g2JeOQkQ=s192" alt="" width="36" height="36">Busca nombres</a>
+  <a class="btn sm" href="https://play.google.com/store/apps/details?id=com.dominpl.buscanombres">Descargar</a>
+</div></header>
+
+<main>
+<div class="hero">
+  <div class="float" aria-hidden="true">
+    <span style="left:4%;top:8%">Lucía</span><span style="left:44%;top:5%;animation-delay:-2s">García</span><span style="left:86%;top:12%;animation-delay:-4s">Hugo</span><span style="left:52%;top:82%;animation-delay:-1s">Carmen</span><span style="left:8%;top:86%;animation-delay:-5s">Peiró</span><span style="left:88%;top:78%;animation-delay:-3s">Vega</span>
+  </div>
+  <div class="w">
+    <div>
+      <span class="eb">Nombres y apellidos</span>
+      <h1>¿Qué significa <em>tu nombre</em>?</h1>
+      <p class="l">Descubre el origen, la historia y el significado de cualquier nombre o apellido. Escríbelo y listo.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.dominpl.buscanombres">Descargar en Google Play</a>
+      <p class="note">Gratis · con anuncios · para Android</p>
+    </div>
+    <div class="ph"><div class="crop" style="--t:-63.4%"><img src="https://play-lh.googleusercontent.com/Xa05E6OuxZVsEzj59DP6J1TRLJ7UDWKH0nw6cKMZF0f2F51dWZ61V85OAC4SGb3b8td-d1wIsIgVJ4W1zW6YVw=w720" width="720" height="1440" alt="La app mostrando el significado de un nombre recién buscado"></div></div>
+  </div>
+</div>
+
+<div class="tape" aria-hidden="true"><div id="tape">Sofía<b>✦</b>Alberto<b>✦</b>Teresa<b>✦</b>Ignacio<b>✦</b>Martínez<b>✦</b>Lucía<b>✦</b>Jesús<b>✦</b>Fernández<b>✦</b></div></div>
+
+<section><div class="w">
+  <div class="rv mid">
+    <span class="eb">Pruébalo</span>
+    <h2>Cada nombre <em>esconde algo</em></h2>
+    <p class="l">Toca un nombre para ver una muestra. En la app puedes escribir el que quieras.</p>
+  </div>
+  <div class="demo rv">
+    <div class="chips" id="chips">
+      <button type="button" aria-pressed="true" data-o="Griego" data-t="De «sophía», sabiduría.">Sofía</button>
+      <button type="button" aria-pressed="false" data-o="Germánico" data-t="Suele traducirse como «noble y brillante».">Alberto</button>
+      <button type="button" aria-pressed="false" data-o="Latino" data-t="De «lux», la luz.">Lucía</button>
+      <button type="button" aria-pressed="false" data-o="Hebreo" data-t="De «Yeshua»: «Dios salva».">Jesús</button>
+      <button type="button" aria-pressed="false" data-o="Latino" data-t="De «Ignatius», asociado tradicionalmente a «ignis», fuego.">Ignacio</button>
+    </div>
+    <div class="res" aria-live="polite">
+      <p class="name serif" id="rn">Sofía</p>
+      <span class="orig" id="ro">Griego</span>
+      <p id="rt">De «sophía», sabiduría.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="w two">
+  <div class="rv">
+    <span class="eb">La ficha</span>
+    <h2>Más que <em>una línea</em></h2>
+    <p class="l">Cada búsqueda abre su ficha, con definición y contexto.</p>
+    <ul class="ticks">
+      <li>De dónde viene y qué quiere decir</li>
+      <li>Cómo ha evolucionado con el tiempo</li>
+      <li>Su contexto cultural y geográfico</li>
+    </ul>
+  </div>
+  <div class="ph rv"><div class="crop" style="--t:-80.2%;aspect-ratio:268/405"><img src="https://play-lh.googleusercontent.com/NTWzKbxw5m8NIj46QoH4uCEWU-G4DRakHCHhDzstEH8f0XovY_cXpo4F1hS7X-GZQlN5502vGzQhFg2MmLxINlM=w720" width="720" height="1440" loading="lazy" alt="Ficha del nombre Jesús con su definición y contexto"></div></div>
+</div></section>
+
+<section><div class="w two">
+  <div class="ph rv"><div class="crop" style="--t:-73.9%;aspect-ratio:268/392"><img src="https://play-lh.googleusercontent.com/24OV2eS1RQvTcKItG8bkfaj1JE1JJzDLvaynKOqhCS7U4AMmPhgUA7sTz50F1pav2QaDD6DHSZW_QlU2d7p2=w720" width="720" height="1440" loading="lazy" alt="Lista de nombres guardados"></div></div>
+  <div class="rv">
+    <span class="eb">Guardados</span>
+    <h2>Tu colección <em>de nombres</em></h2>
+    <p class="l">Lo que buscas se queda en una lista para volver cuando quieras y comparar los que más te gustan.</p>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="rv mid"><span class="eb">Para qué sirve</span><h2>Una curiosidad, <em>tres historias</em></h2></div>
+  <div class="cards">
+    <div class="card rv"><b>👶</b><h3>Elegir nombre</h3><p>Antes de decidir cómo se va a llamar tu bebé, mira lo que hay detrás.</p></div>
+    <div class="card rv"><b>🌳</b><h3>Tus raíces</h3><p>Busca tus apellidos y tira del hilo de la historia familiar.</p></div>
+    <div class="card rv"><b>🔎</b><h3>Pura curiosidad</h3><p>El tuyo, el de tu pareja, el de ese amigo con un nombre raro.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w"><div class="end rv">
+  <img src="https://play-lh.googleusercontent.com/gadqP1oAkZDIK4IbdnJy6mWY7zK_vf7Etj3XMCXQTVm_CLlFQ0a_OXbVny9ioWbKA6HIOvd76cCEu0g2JeOQkQ=s192" alt="" width="96" height="96" loading="lazy">
+  <h2>¿Y el tuyo?</h2>
+  <p>Descubre la historia detrás de cada nombre.</p>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.dominpl.buscanombres">Descargar Busca nombres</a>
+</div></div></section>
+</main>
+
+<footer><div class="w"><nav>
+  <a href="../">Más apps</a>
+  <a href="https://doc-hosting.flycricket.io/busca-nombres-privacy-policy/4e961a4c-2e7b-4f38-a944-6c46c2c7c0f3/privacy">Política de privacidad</a>
+</nav></div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold: .12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+const tape = document.getElementById('tape');
+tape.innerHTML = tape.innerHTML.repeat(6);
+
+const chips = [...document.querySelectorAll('#chips button')];
+chips.forEach(b => b.addEventListener('click', () => {
+  chips.forEach(c => c.setAttribute('aria-pressed', c === b));
+  const name = document.getElementById('rn');
+  name.setAttribute('aria-label', b.textContent);
+  name.replaceChildren(...[...b.textContent].map((ch, i) => {
+    const s = document.createElement('i');
+    s.textContent = ch;
+    s.style.animationDelay = i * 60 + 'ms';
+    s.setAttribute('aria-hidden', 'true');
+    return s;
+  }));
+  document.getElementById('ro').textContent = b.dataset.o;
+  document.getElementById('rt').textContent = b.dataset.t;
+}));
+</script>
+</body></html>
